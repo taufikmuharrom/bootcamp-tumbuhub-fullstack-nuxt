@@ -1,3 +1,8 @@
+<!--
+  App.vue: komponen root / induk dari seluruh aplikasi.
+  - Navbar: komponen navigasi yang muncul di semua halaman.
+  - RouterView: tempat Vue Router me-render komponen sesuai route aktif.
+-->
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import Navbar from './components/NavbarComponent.vue'

@@ -1,7 +1,10 @@
+<!--
+  ProductList.vue: komponen untuk menampilkan daftar produk dalam bentuk grid card.
+  - Menerima data produk dari parent melalui props.
+  - Mengirim event ke parent ketika tombol Add to Chart diklik.
+-->
 <script lang="ts" setup>
-// -- Props --
-// Props adalah data yang dikirim dari parent component (HomeView) ke child component (ProductList).
-// defineProps mendefinisikan tipe data yang diterima. Di sini products adalah array dari Product.
+// -- Type --
 interface Product {
   id: number
   title: string
@@ -15,13 +18,12 @@ interface Product {
   }
 }
 
-const props = defineProps<{
+// -- Props --
+defineProps<{
   products: Product[]
 }>()
 
 // -- Emits --
-// Emits adalah event yang dikirim dari child ke parent component.
-// digunakan untuk memberi tahu parent bahwa suatu aksi terjadi (misal: tombol beli diklik).
 const emit = defineEmits<{
   (e: 'add-to-cart', product: Product): void
 }>()
@@ -45,7 +47,7 @@ const handleBuy = (product: Product) => {
         class="mt-2 w-full border border-blue-600 text-blue-600 rounded-lg py-1 text-sm hover:bg-blue-600 hover:text-white transition"
         @click="handleBuy(item)"
       >
-        Beli
+        Add to Chart
       </button>
     </div>
   </div>

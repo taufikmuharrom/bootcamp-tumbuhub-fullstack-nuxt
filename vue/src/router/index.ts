@@ -1,3 +1,6 @@
+// router/index.ts: konfigurasi routing aplikasi.
+// Setiap route memetakan URL path ke komponen Vue yang akan ditampilkan.
+// Lazy loading: komponen di-import secara async hanya saat route diakses.
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
@@ -11,11 +14,18 @@ const router = createRouter({
     },
     {
       path: '/cart',
-      name: 'Carat',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
+      name: 'Cart',
       component: () => import('../views/CartView.vue'),
+    },
+    {
+      path: '/checkout',
+      name: 'Checkout',
+      component: () => import('../views/CheckoutView.vue'),
+    },
+    {
+      path: '/payment-success',
+      name: 'PaymentSuccess',
+      component: () => import('../views/PaymentSuccessView.vue'),
     },
   ],
 })
